@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>리마크에듀 · 학교별 국어 시험분석</title>
-<meta property="og:title" content="이번 기말, 우리 아이 학교 국어 분석" />
-<meta property="og:description" content="하남·미사 8개 고교 국어 시험을 학교별로 분석했습니다. 우리 아이 학교를 눌러 확인하세요." />
+<title>리마크에듀 · 학교별 시험분석</title>
+<meta property="og:title" content="이번 기말, 우리 아이 학교 시험분석" />
+<meta property="og:description" content="하남·미사 지역 학교별 국어·영어 기말 시험을 분석했습니다. 우리 아이 학교를 눌러 확인하세요." />
 <style>
   :root{
     --navy:#142d47;
@@ -22,47 +22,140 @@
     -webkit-font-smoothing:antialiased;
     line-height:1.6;
   }
-  .wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px;}
-  .brand{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--blue);margin-bottom:14px;}
-  h1{font-size:23px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;}
-  .sub{margin-top:12px;font-size:14.5px;color:var(--gray);}
+  .wrap{max-width:520px;margin:0 auto;padding:20px 20px 48px;}
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#142d47 0%, #21456e 100%);
+    border-radius:18px;padding:30px 24px 28px;
+    box-shadow:0 12px 30px rgba(20,45,71,.20);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;
+    background:radial-gradient(circle, rgba(46,117,182,.5), transparent 68%);
+    pointer-events:none;
+  }
+  .badge{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    background:rgba(255,255,255,.14);color:#dbe7f5;
+    padding:6px 12px;border-radius:999px;margin-bottom:15px;position:relative;z-index:1;
+  }
+  .hero h1{
+    font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.34;
+    position:relative;z-index:1;
+  }
+  .hero .sub{
+    margin-top:12px;font-size:14.5px;color:#c7d5e6;line-height:1.62;
+    position:relative;z-index:1;
+  }
+  .chips{margin-top:16px;display:flex;gap:8px;position:relative;z-index:1;}
+  .chip{
+    font-size:12px;font-weight:700;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+    padding:6px 13px;border-radius:999px;
+  }
+  .section{
+    margin-top:30px;padding-top:6px;
+    border-top:2px solid var(--navy);
+  }
+  .section-title{
+    font-size:17px;font-weight:800;color:var(--navy);
+    margin:14px 0 8px;letter-spacing:-.01em;
+  }
   .group-label{
-    margin:26px 0 10px;font-size:12.5px;font-weight:700;color:var(--gray);
+    margin:16px 0 8px;font-size:12.5px;font-weight:700;color:var(--gray);
     letter-spacing:.04em;
   }
   .card{
     display:flex;align-items:center;justify-content:space-between;
     background:#fff;border:1px solid var(--line);border-radius:14px;
-    padding:16px 18px;margin-bottom:10px;
+    padding:15px 18px;margin-bottom:9px;
     text-decoration:none;color:var(--ink);
     box-shadow:0 1px 2px rgba(16,24,40,.04);
     transition:transform .06s ease, box-shadow .12s ease, border-color .12s ease;
   }
   .card:active{transform:scale(.99);}
   .card:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(46,117,182,.10);}
-  .card .name{font-size:16.5px;font-weight:700;color:var(--navy);}
+  .card .name{font-size:16px;font-weight:700;color:var(--navy);}
   .card .go{font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap;}
+  .promo{
+    margin-top:32px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#122438 0%, #1c3a5a 100%);
+    border-radius:18px;padding:26px 24px 24px;
+    box-shadow:0 12px 30px rgba(20,45,71,.20);
+  }
+  .promo::after{
+    content:"";position:absolute;left:-40px;bottom:-60px;width:180px;height:180px;
+    background:radial-gradient(circle, rgba(46,117,182,.4), transparent 68%);pointer-events:none;
+  }
+  .promo .eyebrow{font-size:12.5px;font-weight:700;color:#9fc0e6;letter-spacing:.03em;margin-bottom:18px;position:relative;z-index:1;}
+  .promo-item{display:flex;gap:13px;margin-bottom:17px;position:relative;z-index:1;text-decoration:none;}
+  .promo-item .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:9px;flex:none;}
+  .promo-item .t{font-size:19px;font-weight:800;color:#fff;line-height:1.28;}
+  .promo-item .d{font-size:13.5px;color:#b9cbe0;margin-top:4px;}
+  .promo-cta{
+    display:block;text-align:center;background:var(--blue);color:#fff;
+    font-weight:800;font-size:16px;padding:15px;border-radius:12px;
+    text-decoration:none;margin-top:4px;position:relative;z-index:1;
+  }
+  .promo-cta .s{display:block;font-size:12px;font-weight:600;color:#dbe9f7;margin-bottom:3px;}
   .foot{margin-top:30px;text-align:center;font-size:12.5px;color:var(--gray);line-height:1.8;}
   .foot b{color:var(--navy);font-weight:700;}
 </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="brand">리마크에듀</div>
-    <h1>이번 기말, 우리 아이 학교<br />국어 시험분석이 나왔어요</h1>
-    <p class="sub">시험이 끝난 뒤, 학교마다 국어가 어떻게 출제됐는지 한 곳 한 곳 분석해 정리했습니다. 우리 아이 학교를 눌러 확인해 보세요.</p>
+    <header class="hero">
+      <span class="badge">리마크에듀 · 2026 1학기 기말</span>
+      <h1>이번 기말, 우리 아이 학교<br />시험분석이 나왔어요</h1>
+      <p class="sub">시험이 끝난 뒤, 학교마다 이번 시험이 어떻게 출제됐는지 한 곳 한 곳 분석해 정리했습니다. 우리 아이 학교를 눌러 확인해 보세요.</p>
+      <div class="chips"><span class="chip">국어 12개교</span><span class="chip">영어 6개교</span></div>
+    </header>
 
-    <div class="group-label">고등 1학년</div>
-    <a class="card" href="https://blog.naver.com/remark_english/224335439975" target="_blank" rel="noopener"><span class="name">하남고 1학년</span><span class="go">분석 보기 →</span></a>
-    <a class="card" href="https://blog.naver.com/remark_english/224335445775" target="_blank" rel="noopener"><span class="name">미사고 1학년</span><span class="go">분석 보기 →</span></a>
-    <a class="card" href="https://blog.naver.com/remark_english/224335276248" target="_blank" rel="noopener"><span class="name">미강고 1학년</span><span class="go">분석 보기 →</span></a>
-    <a class="card" href="https://blog.naver.com/remark_english/224335434563" target="_blank" rel="noopener"><span class="name">풍산고 1학년</span><span class="go">분석 보기 →</span></a>
-    <a class="card" href="https://blog.naver.com/remark_english/224335430151" target="_blank" rel="noopener"><span class="name">남한고 1학년</span><span class="go">분석 보기 →</span></a>
-    <a class="card" href="https://blog.naver.com/remark_english/224335433632" target="_blank" rel="noopener"><span class="name">신장고 1학년</span><span class="go">분석 보기 →</span></a>
+    <section class="section">
+      <div class="section-title">국어</div>
+      <div class="group-label">고등 1학년</div>
+      <a class="card" href="https://blog.naver.com/remark_english/224335439975" target="_blank" rel="noopener"><span class="name">하남고 1학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335445775" target="_blank" rel="noopener"><span class="name">미사고 1학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335276248" target="_blank" rel="noopener"><span class="name">미강고 1학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335434563" target="_blank" rel="noopener"><span class="name">풍산고 1학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335430151" target="_blank" rel="noopener"><span class="name">남한고 1학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335433632" target="_blank" rel="noopener"><span class="name">신장고 1학년</span><span class="go">분석 보기 →</span></a>
+      <div class="group-label">고등 2학년</div>
+      <a class="card" href="https://blog.naver.com/remark_english/224335448556" target="_blank" rel="noopener"><span class="name">미사고 2학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335456824" target="_blank" rel="noopener"><span class="name">미강고 2학년</span><span class="go">분석 보기 →</span></a>
+      <div class="group-label">중등</div>
+      <a class="card" href="https://blog.naver.com/remark_english/224336249414" target="_blank" rel="noopener"><span class="name">윤슬중 2학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224336252374" target="_blank" rel="noopener"><span class="name">윤슬중 3학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224336257841" target="_blank" rel="noopener"><span class="name">미강중 2학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224336258794" target="_blank" rel="noopener"><span class="name">미강중 3학년</span><span class="go">분석 보기 →</span></a>
+    </section>
 
-    <div class="group-label">고등 2학년</div>
-    <a class="card" href="https://blog.naver.com/remark_english/224335448556" target="_blank" rel="noopener"><span class="name">미사고 2학년</span><span class="go">분석 보기 →</span></a>
-    <a class="card" href="https://blog.naver.com/remark_english/224335456824" target="_blank" rel="noopener"><span class="name">미강고 2학년</span><span class="go">분석 보기 →</span></a>
+    <section class="section">
+      <div class="section-title">영어</div>
+      <div class="group-label">고등 1학년</div>
+      <a class="card" href="https://blog.naver.com/remark_english/224335593588" target="_blank" rel="noopener"><span class="name">미강고 1학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335595371" target="_blank" rel="noopener"><span class="name">미사고 1학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335619639" target="_blank" rel="noopener"><span class="name">신장고 1학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224335733783" target="_blank" rel="noopener"><span class="name">풍산고 1학년</span><span class="go">분석 보기 →</span></a>
+      <div class="group-label">중등</div>
+      <a class="card" href="https://blog.naver.com/remark_english/224338062533" target="_blank" rel="noopener"><span class="name">미강중 2학년</span><span class="go">분석 보기 →</span></a>
+      <a class="card" href="https://blog.naver.com/remark_english/224338061346" target="_blank" rel="noopener"><span class="name">미강중 3학년</span><span class="go">분석 보기 →</span></a>
+    </section>
+
+    <section class="promo">
+      <div class="eyebrow">이번 여름, 리마크</div>
+      <a class="promo-item" href="https://rise-remark.vercel.app" target="_blank" rel="noopener">
+        <span class="dot"></span>
+        <span><span class="t">RISE 집중 코칭</span><span class="d">7/18~ 4주 · 매일 1:1 밀착 · 매일 학부모 리포트</span></span>
+      </a>
+      <div class="promo-item">
+        <span class="dot"></span>
+        <span><span class="t">여름 국어 특강</span><span class="d">문법 4회 · 현장 / 영상 택1</span></span>
+      </div>
+      <a class="promo-cta" href="http://pf.kakao.com/_mRqTG" target="_blank" rel="noopener">
+        <span class="s">여름 방학 프로그램</span>자세히 보기 · 상담 →
+      </a>
+    </section>
 
     <p class="foot">2학기도 아이 학교에 꼭 맞춰 준비하겠습니다.<br /><b>리마크에듀</b> · 하남 미사 국어·영어학원</p>
   </main>
