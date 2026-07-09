@@ -92,6 +92,32 @@
   .promo-item .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:9px;flex:none;}
   .promo-item .t{font-size:19px;font-weight:800;color:#fff;line-height:1.28;}
   .promo-item .d{font-size:13.5px;color:#b9cbe0;margin-top:4px;}
+  .promo-banner{
+    display:flex;align-items:center;gap:13px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(159,192,230,.28);
+    border-radius:12px;padding:14px 15px;margin-bottom:11px;
+    text-decoration:none;position:relative;z-index:1;
+    transition:background .12s ease, border-color .12s ease;
+  }
+  .promo-banner:hover{background:rgba(46,117,182,.16);border-color:var(--blue);}
+  .promo-banner .pb-badge{
+    flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--blue);
+    padding:6px 11px;border-radius:8px;letter-spacing:.02em;
+    text-align:center;min-width:84px;
+  }
+  .promo-banner .pb-body{flex:1;display:flex;flex-direction:column;}
+  .promo-banner .pb-t{font-size:15.5px;font-weight:800;color:#fff;line-height:1.3;}
+  .promo-banner .pb-d{font-size:12.5px;color:#b9cbe0;margin-top:2px;}
+  .promo-banner .pb-go{flex:none;font-size:18px;font-weight:800;color:#9fc0e6;}
+  .promo-banner.soon{background:rgba(255,255,255,.03);border-style:dashed;border-color:rgba(159,192,230,.22);cursor:default;}
+  .promo-banner.soon:hover{background:rgba(255,255,255,.03);border-color:rgba(159,192,230,.22);}
+  .promo-banner.soon .pb-t{color:#cdd9e8;}
+  .promo-banner.soon .pb-badge{background:rgba(159,192,230,.20);color:#cdd9e8;}
+  .promo-banner .pb-soon{
+    flex:none;font-size:11px;font-weight:800;color:#9fc0e6;
+    background:rgba(159,192,230,.14);border:1px solid rgba(159,192,230,.30);
+    padding:5px 9px;border-radius:8px;white-space:nowrap;
+  }
   .promo-cta{
     display:block;text-align:center;background:var(--blue);color:#fff;
     font-weight:800;font-size:16px;padding:15px;border-radius:12px;
@@ -145,14 +171,31 @@
 
     <section class="promo">
       <div class="eyebrow">이번 여름, 리마크</div>
-      <a class="promo-item" href="https://rise-remark.vercel.app" target="_blank" rel="noopener">
-        <span class="dot"></span>
-        <span><span class="t">RISE 집중 코칭</span><span class="d">7/18~ 4주 · 매일 1:1 밀착 · 매일 학부모 리포트</span></span>
+      <a class="promo-banner" href="https://blog.naver.com/remark_english/224122305003" target="_blank" rel="noopener">
+        <span class="pb-badge">국어-예비고1</span>
+        <span class="pb-body"><span class="pb-t">여름방학 과정 안내</span><span class="pb-d">자세히 보기</span></span>
+        <span class="pb-go">→</span>
       </a>
-      <div class="promo-item">
-        <span class="dot"></span>
-        <span><span class="t">여름 국어 특강</span><span class="d">문법 4회 · 현장 / 영상 택1</span></span>
-      </div>
+      <a class="promo-banner" href="https://blog.naver.com/remark_english/224052304763" target="_blank" rel="noopener">
+        <span class="pb-badge">국어-고1</span>
+        <span class="pb-body"><span class="pb-t">여름방학 과정 안내</span><span class="pb-d">자세히 보기</span></span>
+        <span class="pb-go">→</span>
+      </a>
+      <a class="promo-banner" href="https://blog.naver.com/remark_english/224341716434" target="_blank" rel="noopener">
+        <span class="pb-badge">영어-예비고1</span>
+        <span class="pb-body"><span class="pb-t">여름방학 과정 안내</span><span class="pb-d">자세히 보기</span></span>
+        <span class="pb-go">→</span>
+      </a>
+      <a class="promo-banner" href="https://blog.naver.com/remark_english/224341715608" target="_blank" rel="noopener">
+        <span class="pb-badge">영어-고1</span>
+        <span class="pb-body"><span class="pb-t">여름방학 과정 안내</span><span class="pb-d">자세히 보기</span></span>
+        <span class="pb-go">→</span>
+      </a>
+      <a class="promo-banner" href="https://rise-remark.vercel.app" target="_blank" rel="noopener">
+        <span class="pb-badge">RISE</span>
+        <span class="pb-body"><span class="pb-t">RISE 집중 코칭</span><span class="pb-d">7/18~ 4주 · 매일 1:1 밀착 · 매일 학부모 리포트</span></span>
+        <span class="pb-go">→</span>
+      </a>
       <a class="promo-cta" href="http://pf.kakao.com/_mRqTG" target="_blank" rel="noopener">
         <span class="s">여름 방학 프로그램</span>자세히 보기 · 상담 →
       </a>
